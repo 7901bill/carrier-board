@@ -1,12 +1,19 @@
 # Schematic Subsystems
 
-Last updated: 2026-10-14
+Last updated: 2026-10-21
 
 This folder is the detailed working record for Schematic V1 of the Wireless
 Watchdog CM5 carrier board. Each file covers one independently reviewable
 subsystem. `Documentation/Journal.md` is the source of truth for verified
 decisions, while `Documentation/documentation.md` is the daily working summary
 and active-blocker list.
+
+## Reopened — 2026-10-21
+
+The saved-CAD netlist audit found two release blockers (the U3 pinout and the
+PCIe TX/RX swap) and a MIPI rule-scope issue. For subsystems 04, 06, and 07,
+these supersede the 2026-10-14 completion status. See
+[documentation.md](../documentation.md).
 
 ## Current release status — 2026-10-14
 
@@ -27,10 +34,10 @@ follow the October 14 current-status section in each file for release work.
 | [01](01-power-input-usb-pd.md) | USB-C input and PD | Power/electrical checks complete, user-reported | Final part sourcing; release drawings/BOM |
 | [02](02-main-5v-power.md) | Main 5 V supply | Power/electrical/layout checks complete, user-reported | Settle U5 procurement and final passive sourcing |
 | [03](03-hailo-power-sequencing.md) | Hailo power and sequencing | Power/electrical/layout checks complete, user-reported | Final capacitor sourcing; BOM and output package |
-| [04](04-camera-power.md) | Camera power | Power/electrical checks complete, user-reported | Final capacitor sourcing; BOM and output package |
+| [04](04-camera-power.md) | Camera power | **Blocked: U3 pinout wrong, no VOUT cap (2026-10-21)** | Final capacitor sourcing; BOM and output package |
 | [05](05-cm5-connectors.md) | CM5 connectors | Electrical/mechanical/layout checks complete, user-reported | Final sourcing and assembly output data |
-| [06](06-m2-hailo-pcie.md) | M.2 Hailo/PCIe | Electrical/high-speed/mechanical checks complete, user-reported | Final connector sourcing and assembly notes |
-| [07](07-csi2-camera.md) | CSI-2 camera | Electrical/high-speed/mechanical checks complete, user-reported | Final connector sourcing and assembly notes |
+| [06](06-m2-hailo-pcie.md) | M.2 Hailo/PCIe | **Blocked: PCIe TX/RX not crossed (2026-10-21)** | Final connector sourcing and assembly notes |
+| [07](07-csi2-camera.md) | CSI-2 camera | **Open: MIPI routed at 90 Ω rule; depends on 04 (2026-10-21)** | Final connector sourcing and assembly notes |
 | [08](08-programming-usb.md) | Programming USB | Electrical/high-speed/layout checks complete, user-reported | Final sourcing and assembly output data |
 | [09](09-boot-recovery-reset.md) | Boot and recovery | Design checks closed under the completion report | Final sourcing and assembly drawing labels |
 | [10](10-debug-uart.md) | Debug UART | Design checks closed under the completion report | Final sourcing and assembly drawing pin labels |

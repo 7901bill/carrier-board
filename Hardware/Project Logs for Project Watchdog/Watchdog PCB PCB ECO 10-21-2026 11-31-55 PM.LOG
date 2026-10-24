@@ -1,0 +1,28 @@
+Removed Pin From Net: NetName=PCIE_RX_P Pin=CN2-16
+Removed Pin From Net: NetName=PCIE_RX_N Pin=CN2-18
+Removed Pin From Net: NetName=PCIE_TX_P Pin=CN2-22
+Removed Pin From Net: NetName=PCIE_TX_N Pin=CN2-24
+Removed Pin From Net: NetName=PCIE_TX_N Pin=CN3-41
+Removed Pin From Net: NetName=PCIE_TX_P Pin=CN3-43
+Added Component: Designator=R11(R0805)
+Add component (AddParameter): Name = "Name"; Value = "C17477"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Source"; Value = "JLCPCB"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = "0"; VariantName = "[No Variations]"
+Added Component: Designator=R12(R0805)
+Add component (AddParameter): Name = "Name"; Value = "C17477"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Source"; Value = "JLCPCB"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = "0"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=PCIE_TX_P Pin=CN2-16
+Added Pin To Net: NetName=PCIE_TX_N Pin=CN2-18
+Added Pin To Net: NetName=PCIE_RX_P Pin=CN2-22
+Added Pin To Net: NetName=PCIE_RX_N Pin=CN2-24
+Added Pin To Net: NetName=PCIE_TX_N Pin=R11-1
+Added Pin To Net: NetName=PCIE_TX_P Pin=R12-1
+Added Pin To Net: NetName=NetCN3_41 Pin=CN3-41
+Added Pin To Net: NetName=NetCN3_41 Pin=R11-2
+Added Net: Name=NetCN3_41
+Added Pin To Net: NetName=NetCN3_43 Pin=CN3-43
+Added Pin To Net: NetName=NetCN3_43 Pin=R12-2
+Added Net: Name=NetCN3_43
+Added Member To Class: ClassName=M.2 & CSI2 Member=Component R11 0805W8F0000T5E
+Added Member To Class: ClassName=M.2 & CSI2 Member=Component R12 0805W8F0000T5E

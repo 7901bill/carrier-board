@@ -1,0 +1,3 @@
+Change Net Name : Old Net Name=NetCN3_41 New Net Name=TX_CON_N
+Change Net Name : Old Net Name=NetCN3_43 New Net Name=TX_CON_P
+Added Differential Pair: Name=PCIE_TX

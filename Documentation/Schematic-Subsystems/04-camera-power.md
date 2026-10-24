@@ -1,6 +1,25 @@
 # 04 — Camera Power
 
-Last updated: 2026-10-14
+Last updated: 2026-10-21
+
+## Open blocker — 2026-10-21 (supersedes the 2026-10-14 status below)
+
+**The U3 pinout is still wrong in the saved schematic and PCB.** The `C51118`
+symbol labels pin 2 as `EN`. The AP2112 datasheet (SOT25) gives 1 VIN, 2 GND,
+3 EN, 4 NC, 5 VOUT. Saved pads:
+
+| Pad | Datasheet function | Saved net |
+|---|---|---|
+| 1 | VIN | 5V |
+| 2 | GND | 5V |
+| 3 | EN | GND |
+| 4 | NC | `NetCN4_22` (CSI pin 22) |
+| 5 | VOUT | no net |
+
+`NetCN4_22` is only an auto-generated net name; it lands on the NC pin. There
+is no VOUT capacitor. Fix: correct the symbol, rewire, add 1 µF on VOUT, then
+ECO, re-route, DRC, and regenerate the outputs. U3 is on the bottom side. See
+the [Journal](../Journal.md).
 
 ## Current release status — 2026-10-14
 

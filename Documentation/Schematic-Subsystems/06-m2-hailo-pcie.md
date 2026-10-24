@@ -1,6 +1,20 @@
 # 06 — Hailo-8L M.2 and PCIe
 
-Last updated: 2026-10-14
+Last updated: 2026-10-21
+
+## Open blocker — 2026-10-21 (supersedes the 2026-10-14 status below)
+
+**PCIe TX/RX are not crossed in the saved PCB.** CM5 `PCIE_TX_P/N`
+(CN2-22/24) goes to M.2 pins 43/41, which the Hailo datasheet defines as
+`PET` module outputs. Required mapping:
+- 41/43 → CN2-18/16 (`PCIe_RX`)
+- 47/49 → CN2-24/22 (`PCIe_TX`)
+- REFCLK unchanged
+
+Confirm the CM5 pin directions first. The fix makes RX and TX cross.
+Candidate methods are a 0 Ω jumper bridge on L1, or an L4 via pair with an L3
+GND island or 5V–GND stitching caps. Decision deferred. See the
+[Journal](../Journal.md).
 
 ## Current release status — 2026-10-14
 

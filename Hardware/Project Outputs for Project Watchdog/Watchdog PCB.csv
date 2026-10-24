@@ -1,0 +1,36 @@
+﻿Board Layer Stack
+Number,Name,Type,Manufacturer,Material,Process,Thickness (mm),Weight (oz),Dk,Df,Orientation,Copper Orientation,Description,Constructions,Resin (%),Frequency (GHz),GlassTransTemp (°C)
+,Top Overlay,Overlay,,,,,,,,,,,,,,
+,Top Solder,Solder Mask,,Solder Resist,,0.01016,,3.5,,,,,,,,
+1,SIG 1,Signal,,,,0.035,1,,,Top,Above,,,,,
+,Dielectric 2,Prepreg,Altium Designer,PP-006,,0.2104,,4.4,0.02,,,,1080,62,1,180
+2,GND,Signal,Altium Designer,CF-004,ED,0.0152,0.5,,,Not allowed,Above,Copper Foil,,,,
+,Dielectric 1,Dielectric,,FR-4,,1.065,,4.6,,,,,,,,
+3,PWR,Signal,Altium Designer,CF-004,ED,0.0152,0.5,,,Not allowed,Below,Copper Foil,,,,
+,Dielectric 3,Prepreg,Altium Designer,PP-006,,0.2104,,4.4,0.02,,,,1080,62,1,180
+4,SIG 2,Signal,,,,0.035,1,,,Bottom,Below,,,,,
+,Bottom Solder,Solder Mask,,Solder Resist,,0.01016,,3.5,,,,,,,,
+,Bottom Overlay,Overlay,,,,,,,,,,,,,,
+
+
+Impedances
+#,Target impedance (Ω),Type,Trace layer,Calculated impedance (Ω),Trace width (mm),Gap (mm),Reference layers,Stack
+1,50,Single,SIG 1,50.0072,0.36875,,GND,Board Layer Stack
+
+2,50,Single,SIG 2,50.0072,0.36875,,PWR,Board Layer Stack
+
+3,90,Diff pair,SIG 1,89.9961,0.24315,0.127,GND,Board Layer Stack
+
+4,90,Diff pair,SIG 2,89.9961,0.24315,0.127,PWR,Board Layer Stack
+
+5,100,Diff pair,SIG 2,99.9525,0.18009,0.127,PWR,Board Layer Stack
+
+6,100,Diff pair,SIG 1,99.9525,0.18009,0.127,GND,Board Layer Stack
+
+
+Via types
+#,Name,Type,Layers,Stack
+1,Thru 1:4,Thru,SIG 1-SIG 2,Board Layer Stack
+
+
+No back drills

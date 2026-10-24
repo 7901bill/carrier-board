@@ -1,0 +1,13 @@
+Change Component Footprint: Designator=R11 Old Footprint=R0805 New Footprint=R1206
+Change Component Footprint: Designator=R12 Old Footprint=R0805 New Footprint=R1206
+Change Component Comment : Designator=R11 Old Comment=0805W8F0000T5E New Comment=1206W4F0000T5E
+Change Component Comment : Designator=R12 Old Comment=0805W8F0000T5E New Comment=1206W4F0000T5E
+Change component parameters: Designator = "R11" ("R11"); Footprint = "R0805"; UniqueID = "\FPOHLCUX" ("\FPOHLCUX")
+Change component parameters (AddParameter): Name = "Name"; Value = "C17888"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Source"; Value = "JLCPCB"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "0"; VariantName = "[No Variations]"
+Change component parameters: Designator = "R12" ("R12"); Footprint = "R0805"; UniqueID = "\IIDTDJHJ" ("\IIDTDJHJ")
+Change component parameters (AddParameter): Name = "Name"; Value = "C17888"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Source"; Value = "JLCPCB"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "0"; VariantName = "[No Variations]"
+Added Member To Class: ClassName=M.2 & CSI2 Member=Component R11 1206W4F0000T5E

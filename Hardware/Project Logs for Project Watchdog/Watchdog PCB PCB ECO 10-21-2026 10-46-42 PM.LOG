@@ -1,0 +1,17 @@
+Removed Pin From Net: NetName=5V Pin=U3-2
+Removed Pin From Net: NetName=GND Pin=U3-3
+Change component parameters: Designator = "U3" ("U3"); Footprint = "SOT-25-5_L2.9-W1.6-P0.95-LS2.8-BL"; UniqueID = "\ACHGPYKW" ("\ACHGPYKW")
+Change component parameters (AddParameter): Name = "Name"; Value = "C51118"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Source"; Value = "LCSC"; VariantName = "[No Variations]"
+Added Component: Designator=C18(C0603)
+Add component (AddParameter): Name = "Name"; Value = "C128624"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Source"; Value = "JLCPCB"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = "1uF"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=GND Pin=C18-1
+Added Pin To Net: NetName=GND Pin=U3-2
+Added Pin To Net: NetName=5V Pin=U3-3
+Added Pin To Net: NetName=NetC18_2 Pin=C18-2
+Added Pin To Net: NetName=NetC18_2 Pin=CN4-22
+Added Pin To Net: NetName=NetC18_2 Pin=U3-5
+Added Net: Name=NetC18_2
+Added Member To Class: ClassName=Power Rails Member=Component C18 CC0603KRX5R9BB105

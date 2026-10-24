@@ -1,6 +1,13 @@
 # 07 — CSI-2 Camera Interface
 
-Last updated: 2026-10-14
+Last updated: 2026-10-21
+
+## Open items — 2026-10-21
+
+- Camera power is blocked by the U3 pinout error; see [04](04-camera-power.md).
+- The MIPI pairs are routed at 10.25 mil / 5 mil, because the priority-1 90 Ω
+  `USB_DiffPair` rule is scoped `All`. Re-scope the rules and re-route the CAM
+  pairs at the 100 Ω geometry.
 
 ## Current release status — 2026-10-14
 

@@ -1,0 +1,6 @@
+Removed Pin From Net: NetName=PCIE_TX_N Pin=R11-1
+Removed Pin From Net: NetName=PCIE_TX_P Pin=R12-1
+Removed Member From Class: ClassName=M.2 & CSI2 Member=R11
+Removed Member From Class: ClassName=M.2 & CSI2 Member=R12
+Added Pin To Net: NetName=PCIE_TX_N Pin=CN3-41
+Added Pin To Net: NetName=PCIE_TX_P Pin=CN3-43

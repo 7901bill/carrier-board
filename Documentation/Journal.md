@@ -945,3 +945,66 @@ No standalone OutJob or manufacturing exports were found in the working
 folders. No manufacturing files were generated or submitted. This pass changes
 only documentation, as requested; software must not be opened for this task.
 The assembly provider has not been confirmed in this session.
+
+---
+
+## 2026-10-21 — Saved-CAD netlist audit reopens two release blockers
+
+**Status: Confirmed findings. Bill has deferred the fixes ("revisit later").**
+This supersedes the 2026-10-14 completion report for the items below.
+
+Method: read-only parse of the saved `Watchdog PCB.PcbDoc` (last ECO
+2026-10-15 3:38 PM; Gerbers/NC drill generated 2026-10-15 6:26–6:42 PM from
+this PCB) and of the schematic symbol records. ERC/DRC pass because the
+schematic and PCB agree with each other. Neither check compares the design
+against the datasheets.
+
+**Blocker 1 — U3 AP2112K-3.3 pinout (confirmed).** The `C51118` symbol names
+pin 1 `VIN` and pin 2 `EN`. The Diodes AP2112 datasheet (SOT25) gives 1 VIN,
+2 GND, 3 EN, 4 NC, 5 VOUT. Saved pads: 1 = 5V, 2 = 5V, 3 = GND,
+4 = `NetCN4_22` (CSI pin 22), 5 = no net. `NetCN4_22` is an auto-generated
+net name and lands on NC. The camera receives no 3.3 V, and the IC is biased
+with GND at 5 V and EN at 0 V. There is no VOUT capacitor. Fix: correct the
+symbol; tie VIN and EN to 5V, GND to GND, and VOUT to CN4-22 with 1 µF to
+GND; leave NC open. Then ECO, re-route at U3, DRC, and regenerate outputs.
+
+**Blocker 2 — PCIe TX/RX not crossed (very likely; confirm the CM5 side).**
+Saved nets:
+- `PCIE_TX_P/N` = CN2-22/24 (CM5 pins 122/124) → CN3-43/41.
+- `PCIE_RX_P/N` = CN2-16/18 (CM5 116/118) → CN3-49/47.
+
+Hailo-8L M.2 datasheet Rev 4.0, Table 2: pins 41/43 `PET[n/p]0` are module
+**outputs** to the system receiver, and pins 47/49 `PER[n/p]0` are inputs.
+The saved design therefore connects TX to TX and RX to RX, so the link cannot
+train. The 2026-09-08 journal table had the correct mapping. Required:
+41/43 → CN2-18/16 (RX) and 47/49 → CN2-24/22 (TX); REFCLK is unchanged.
+Before re-wiring, confirm that CM5 pins 122/124 are TX, using the official
+CM5 datasheet or the CM5 IO Board reference (TX_P should reach M.2 pin 49).
+
+The fix forces the RX and TX pairs to cross. Options discussed, not yet
+chosen:
+- (a) 0 Ω 0603/0805 jumpers on one pair, with the other pair routed
+  underneath on L1. Everything stays on L1 over GND. Voiding L2 under the
+  pads is optional at Gen2.
+- (b) One pair moved to L4 through a matched via pair. L4 references the 5V
+  plane, and GND vias alone do not carry its return current. Add either a GND
+  island in L3 under the segment or 100 nF 5V–GND stitching caps at each
+  transition.
+
+This 4-layer stack has no inner signal layer. PCIe polarity inversion allows
+swapping P and N within a data pair; never swap them on REFCLK.
+
+**Also found:**
+- Both enabled `DiffPairsRouting` rules are scoped `All`. The priority-1
+  `USB_DiffPair` rule (10.25 mil / 5 mil, 90 Ω) overrides the 7.63 mil rule,
+  and every CAM pair is routed at 10.25 mil. MIPI is therefore ≈90 Ω, not the
+  required 100 Ω.
+- 29 components are on the bottom side: all power-section parts, including
+  U1, U3, U5, and U6. Earlier notes said all parts were top-side. Confirm
+  that double-sided assembly is intended and quoted.
+- The BOM CSV already reflects the TYPEC-304J-BCP16 (`C2835315`) USB-C
+  change and the C128624/C24452/C94904 capacitor substitutions. Older notes
+  that list C165948 are stale.
+
+No CAD file was modified. Open tasks: `documentation.md`, section
+"Active blockers and open checks — 2026-10-21".

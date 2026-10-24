@@ -1,13 +1,63 @@
 # Documentation — Wireless Watchdog: CM5 Carrier Board
 
-Last updated: 2026-10-14
+Last updated: 2026-10-21
 
 This is the daily working document for current status, active blockers, and
 session changes. [`Journal.md`](Journal.md) is the source of truth for verified
 project decisions; update this working summary whenever a verified journal
 decision changes the active design.
 
-## Current release status — 2026-10-14
+## Active blockers and open checks — 2026-10-21
+
+A read-only saved-CAD netlist audit ([Journal](Journal.md), 2026-10-21)
+**reopens release**. For the items below, it supersedes the 2026-10-14
+"electrical/high-speed verification complete" status. Do not submit the
+2026-10-15 Gerbers. Bill has deferred the fixes until later.
+
+**Release blockers (the board will not work as saved):**
+
+- [ ] **U3 AP2112 pinout.** The symbol labels pin 2 as EN, but the datasheet
+  has pin 2 = GND, pin 3 = EN, pin 5 = VOUT. Camera pin 22 is on NC (pad 4)
+  and VOUT is open. Fix the symbol, rewire, and add a 1 µF VOUT capacitor.
+- [ ] **PCIe TX/RX swap.** CM5 TX (CN2-22/24) drives the Hailo PET outputs
+  (M.2 43/41). After confirming the CM5 pin directions, change the mapping to
+  41/43 → CN2-18/16 and 47/49 → CN2-24/22. Choose a crossing method: a 0 Ω
+  bridge on L1, or an L4 via pair with an L3 GND island or stitching caps.
+- [ ] After both fixes: ECO, re-route, DRC, and regenerate the
+  Gerbers/drill/BOM/CPL.
+
+**Should fix before fab:**
+
+- [ ] Differential-pair rules: scope USB/PCIe (90 Ω) and MIPI (100 Ω)
+  separately. Both rules are scoped `All`, so the CAM pairs were routed at the
+  90 Ω geometry.
+- [ ] CN3: the footprint/STEP is `91302-32-067RDM` but the part is `-42-`.
+  Verify the mechanics against both manufacturer drawings.
+- [ ] U5 MP2329: confirm procurement (it was not found on international LCSC)
+  and the MP2384-named QFN land pattern.
+- [ ] Programming USB (USB2): there is no ESD array on D+/D−.
+- [ ] Test access: there is only one 5V test point. The planned test points
+  for `3V3_HAILO`, `3V3_CAMERA`, `PERST#`, `nRPIBOOT`, and GND are absent.
+- [ ] Confirm that double-sided assembly is intended (29 parts are on the
+  bottom) and quoted.
+
+**Verify / document (likely fine):**
+
+- [ ] Power budget at simultaneous peak (~20 W at 9 V ≈ 2.3 A) versus the
+  3 A fast-acting fuse and the charger/cable.
+- [ ] `3V3_HAILO` effective capacitance: 2 × 22 µF 0805 X5R at 3.3 V bias
+  versus TI's 44 µF effective target. Also confirm ≥10 µF is placed at U1 VIN.
+- [ ] AP2112 thermal (~0.4–0.5 W at 184 °C/W) once it is correctly wired.
+- [ ] Mechanical: CM5 mounting/standoffs, M.2 2242 retention screw/standoff,
+  CM5 antenna keepout, and a 1:1 fit check.
+- [ ] CH224A PG is unused and there are no status LEDs: accept this as a Rev A
+  omission or add them.
+- [ ] Bring-up: PERST# timing versus `3V3_HAILO`, 9 V PD negotiation,
+  rpiboot, UART, camera, and Hailo enumeration.
+- [ ] Bring the subsystem docs in line with the CAD (USB-C `C2835315`,
+  capacitor substitutions, bottom-side placement).
+
+## Current release status — 2026-10-14 (superseded in part; see above)
 
 Bill reports routing, DRC, polygon pour, electrical testing, high-speed
 verification, mechanical verification, and power verification complete. These
