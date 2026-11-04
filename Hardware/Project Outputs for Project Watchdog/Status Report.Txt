@@ -1,10 +1,13 @@
-Output: Generates pick and place files
-Type  : Pick Place
-From  : Variant [[No Variations]] of Project [Project Watchdog.PrjPcb]
-   Generated File[Pick Place for Watchdog PCB.csv]
+Output: NC Drill Files
+Type  : NC Drill
+From  : Project [Project Watchdog.PrjPcb]
+   Generated File[Watchdog PCB-RoundHoles.TXT]
+   Generated File[Watchdog PCB-SlotHoles.TXT]
+   Generated File[Watchdog PCB.LDP]
+   Generated File[Watchdog PCB.DRR]
 
 
-Files Generated   : 1
+Files Generated   : 4
 Documents Printed : 0
 
-Finished Output Generation At 11:28:21 PM On 10/22/2026
+Finished Output Generation At 1:05:35 AM On 11/3/2026
