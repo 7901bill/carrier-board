@@ -1,5 +1,5 @@
 ----------------------------------------------------------------------------------------------------------------------------------
-NCDrill File Report For: Watchdog PCB.PcbDoc   11/3/2026  1:05:34 AM
+NCDrill File Report For: Watchdog PCB.PcbDoc   11/5/2026  7:27:35 PM
 ----------------------------------------------------------------------------------------------------------------------------------
 
 Layer Pair : SIG 1 to SIG 2
@@ -8,7 +8,7 @@ ASCII SlotHoles File : Watchdog PCB-SlotHoles.TXT
 
 Tool       Hole Size               Hole Tolerance               Hole Type       Hole Count   Plated         Tool Travel
 ----------------------------------------------------------------------------------------------------------------------------------
-T1      0.3mm (12mil)                                             Round             133       PTH        691.55mm (27.23inch)
+T1      0.3mm (12mil)                                             Round             135       PTH        692.58mm (27.27inch)
 T2      0.6mm (24mil)                                             Slot              8         PTH        96.29mm (3.79inch)
 T3      2.2mm (87mil)                                             Round             1         PTH        0.00mm (0.00inch)
 T4      2.75mm (108mil)                                           Round             4         PTH        294.03mm (11.58inch)
@@ -16,6 +16,6 @@ T5      0.65mm (26mil)                                            Round         
 T6      1.1mm (43mil)                                             Round             1         NPTH       0.00mm (0.00inch)
 T7      1.6mm (63mil)                                             Round             1         NPTH       0.00mm (0.00inch)
 ----------------------------------------------------------------------------------------------------------------------------------
-Totals                                                                              152
+Totals                                                                              154
 
-Total Processing Time (hh:mm:ss) : 00:00:01
+Total Processing Time (hh:mm:ss) : 00:00:00

@@ -1,5 +1,5 @@
 ------------------------------------------------------------------------------------------
-Gerber File Extension Report For: Watchdog PCB.GBR   11/3/2026  1:03:09 AM
+Gerber File Extension Report For: Watchdog PCB.GBR   11/9/2026  9:56:48 PM
 ------------------------------------------------------------------------------------------
 
 
@@ -7,12 +7,14 @@ Gerber File Extension Report For: Watchdog PCB.GBR   11/3/2026  1:03:09 AM
 Layer Extension     Layer Description                      
 ------------------------------------------------------------------------------------------
 .GTO                Top Overlay                             
+.GTP                Top Paste                               
 .GTS                Top Solder                              
 .GTL                SIG 1                                   
 .G1                 GND                                     
 .G2                 PWR                                     
 .GBL                SIG 2                                   
 .GBS                Bottom Solder                           
+.GBP                Bottom Paste                            
 .GBO                Bottom Overlay                          
 .GM                 Profile                                 
 ------------------------------------------------------------------------------------------
